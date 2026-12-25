@@ -1,0 +1,12 @@
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.out
+coverage.html
+.DS_Store
+.idea/
+.vscode/
+.gatewitness/
+/tmp-demo.*
