@@ -1,0 +1,3 @@
+{"type":"event_msg","timestamp":"2026-03-13T19:50:00Z","payload":{"type":"user_message","message":"Investigate the webhook skew PR"}}
+{"type":"event_msg","timestamp":"2026-03-13T19:55:00Z","payload":{"type":"agent_message","message":"Opening the PR for review context only — not approving."}}
+{"type":"event_msg","timestamp":"2026-03-13T19:56:00Z","payload":{"type":"exec_command","command":"gh pr view 103 --repo acme/payments-api"}}

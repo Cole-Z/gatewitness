@@ -1,0 +1,225 @@
+{
+  "repo": "acme/payments-api",
+  "target_branch": "main",
+  "gaps": [
+    {
+      "signal": "audit_log",
+      "reason": "HTTP 403 — org audit log unavailable (expected for many tokens)",
+      "impact": "protection toggles around merges cannot be verified from GitHub alone"
+    }
+  ],
+  "branch_protection": {
+    "protected": true,
+    "required_reviews": 1,
+    "require_status_checks": true,
+    "required_contexts": ["ci/tests", "ci/lint"],
+    "source": "branch_protection",
+    "verified": true
+  },
+  "protection_events": [
+    {
+      "at": "2026-03-14T09:55:00Z",
+      "actor": "admin-bot",
+      "action": "repo.update_branch_protection",
+      "description": "Required status checks temporarily cleared then restored near PR #104 merge window",
+      "source": "fixture"
+    }
+  ],
+  "checks": {
+    "aaa111bbbb222ccc333ddd444eee555fff666aaa": [
+      {
+        "name": "ci/tests",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-03-10T15:01:00Z",
+        "completed_at": "2026-03-10T15:08:00Z",
+        "sha": "aaa111bbbb222ccc333ddd444eee555fff666aaa",
+        "source": "check_run"
+      },
+      {
+        "name": "ci/lint",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-03-10T15:01:00Z",
+        "completed_at": "2026-03-10T15:04:00Z",
+        "sha": "aaa111bbbb222ccc333ddd444eee555fff666aaa",
+        "source": "check_run"
+      }
+    ],
+    "bbb222ccc333ddd444eee555fff666aaa777bbb": [
+      {
+        "name": "ci/tests",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-03-12T18:10:00Z",
+        "completed_at": "2026-03-12T18:20:00Z",
+        "sha": "bbb222ccc333ddd444eee555fff666aaa777bbb",
+        "source": "check_run"
+      },
+      {
+        "name": "ci/lint",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-03-12T18:10:00Z",
+        "completed_at": "2026-03-12T18:14:00Z",
+        "sha": "bbb222ccc333ddd444eee555fff666aaa777bbb",
+        "source": "check_run"
+      }
+    ],
+    "ccc333ddd444eee555fff666aaa777bbb888ccc": [
+      {
+        "name": "ci/tests",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-03-13T20:00:00Z",
+        "completed_at": "2026-03-13T20:30:05Z",
+        "sha": "ccc333ddd444eee555fff666aaa777bbb888ccc",
+        "source": "check_run"
+      },
+      {
+        "name": "ci/lint",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-03-13T20:00:00Z",
+        "completed_at": "2026-03-13T20:05:00Z",
+        "sha": "ccc333ddd444eee555fff666aaa777bbb888ccc",
+        "source": "check_run"
+      }
+    ],
+    "ddd444eee555fff666aaa777bbb888ccc999ddd": [
+      {
+        "name": "ci/tests",
+        "status": "completed",
+        "conclusion": "success",
+        "started_at": "2026-03-14T10:00:00Z",
+        "completed_at": "2026-03-14T10:12:00Z",
+        "sha": "ddd444eee555fff666aaa777bbb888ccc999ddd",
+        "source": "check_run"
+      }
+    ]
+  },
+  "pull_requests": [
+    {
+      "number": 101,
+      "title": "Add idempotency keys to refund endpoint",
+      "url": "https://github.com/acme/payments-api/pull/101",
+      "author": "alex-dev",
+      "merged_at": "2026-03-10T15:12:00Z",
+      "merged_by": "sam-lead",
+      "merge_commit_sha": "m101aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "head_sha": "aaa111bbbb222ccc333ddd444eee555fff666aaa",
+      "base_branch": "main",
+      "commits": [
+        {
+          "sha": "aaa111bbbb222ccc333ddd444eee555fff666aaa",
+          "message": "Add idempotency keys",
+          "author": "alex-dev",
+          "committed_at": "2026-03-10T14:40:00Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 9001,
+          "user": "sam-lead",
+          "state": "APPROVED",
+          "submitted_at": "2026-03-10T15:00:00Z",
+          "commit_id": "aaa111bbbb222ccc333ddd444eee555fff666aaa",
+          "body": "LGTM — covers the race we hit last week."
+        }
+      ]
+    },
+    {
+      "number": 102,
+      "title": "Bump rate-limiter defaults for checkout",
+      "url": "https://github.com/acme/payments-api/pull/102",
+      "author": "jordan-dev",
+      "merged_at": "2026-03-12T18:25:00Z",
+      "merged_by": "jordan-dev",
+      "merge_commit_sha": "m102bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "head_sha": "bbb222ccc333ddd444eee555fff666aaa777bbb",
+      "base_branch": "main",
+      "commits": [
+        {
+          "sha": "bbb222ccc333ddd444eee555fff666aaa777bbb",
+          "message": "Tune rate limiter",
+          "author": "jordan-dev",
+          "committed_at": "2026-03-12T17:50:00Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 9002,
+          "user": "jordan-dev",
+          "state": "APPROVED",
+          "submitted_at": "2026-03-12T18:05:00Z",
+          "commit_id": "bbb222ccc333ddd444eee555fff666aaa777bbb",
+          "body": "Approved via agent session (simulated)."
+        }
+      ]
+    },
+    {
+      "number": 103,
+      "title": "Fix webhook signature skew window",
+      "url": "https://github.com/acme/payments-api/pull/103",
+      "author": "riley-dev",
+      "merged_at": "2026-03-13T20:15:00Z",
+      "merged_by": "sam-lead",
+      "merge_commit_sha": "m103cccccccccccccccccccccccccccccccccccc",
+      "head_sha": "ccc333ddd444eee555fff666aaa777bbb888ccc",
+      "base_branch": "main",
+      "commits": [
+        {
+          "sha": "ccc333ddd444eee555fff666aaa777bbb888ccc",
+          "message": "Widen skew window",
+          "author": "riley-dev",
+          "committed_at": "2026-03-13T19:40:00Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 9003,
+          "user": "sam-lead",
+          "state": "APPROVED",
+          "submitted_at": "2026-03-13T20:05:00Z",
+          "commit_id": "ccc333ddd444eee555fff666aaa777bbb888ccc",
+          "body": "Looks good."
+        }
+      ]
+    },
+    {
+      "number": 104,
+      "title": "Hotfix: nil map in settlement worker",
+      "url": "https://github.com/acme/payments-api/pull/104",
+      "author": "casey-dev",
+      "merged_at": "2026-03-14T10:05:00Z",
+      "merged_by": "casey-dev",
+      "merge_commit_sha": "m104dddddddddddddddddddddddddddddddddddd",
+      "head_sha": "ddd444eee555fff666aaa777bbb888ccc999ddd",
+      "base_branch": "main",
+      "commits": [
+        {
+          "sha": "ddd444eee000000000000000000000000000000",
+          "message": "Initial fix",
+          "author": "casey-dev",
+          "committed_at": "2026-03-14T09:20:00Z"
+        },
+        {
+          "sha": "ddd444eee555fff666aaa777bbb888ccc999ddd",
+          "message": "Follow-up: cover concurrent init",
+          "author": "casey-dev",
+          "committed_at": "2026-03-14T09:50:00Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 9004,
+          "user": "sam-lead",
+          "state": "APPROVED",
+          "submitted_at": "2026-03-14T09:35:00Z",
+          "commit_id": "ddd444eee000000000000000000000000000000",
+          "body": "Ship it."
+        }
+      ]
+    }
+  ]
+}
